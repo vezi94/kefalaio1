@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Κεφάλαιο 1: Στοιχεία Παραγωγής Αγροτικών Προϊόντων</title>
+    <style>
+        :root {
+            --primary-color: #1976d2;
+            --secondary-color: #42a5f5;
+            --accent-color: #ffa000;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .page {
+            display: none;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            min-height: 600px;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid #eaeaea;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+        }
+        
+        .examples {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .examples h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .examples ul {
+            padding-left: 1.5rem;
+        }
+        
+        .examples li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #6c757d;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .step {
+            flex: 0 0 18%;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+        
+        .step-text {
+            font-size: 0.9rem;
+        }
+        
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .benefit-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .case-study {
+            background-color: #f0f7ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .case-study h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-box {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .standard-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .standard-type {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .traceability-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .traceability-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .recall-stages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .recall-stage {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .committee-table {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        
+        .flow-diagram {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .flow-arrow {
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                flex: 0 0 100%;
+                margin-bottom: 1.5rem;
+            }
+            
+            .traceability-matrix {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .flow-arrow {
+                transform: rotate(90deg);
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Κεφάλαιο 1: Στοιχεία Παραγωγής Αγροτικών Προϊόντων</h1>
+            <p class="subtitle">Μια εκτεταμένη διαδραστική ανασκόπηση του Codex Alimentarius και της Ιχνηλασιμότητας</p>
+        </header>
+        
+        <!-- Σελίδα 1: Εισαγωγή στον Codex Alimentarius -->
+        <div class="page active" id="page1">
+            <h2>Σελίδα 1: Εισαγωγή στον Codex Alimentarius</h2>
+            
+            <div class="intro">
+                <p>Ο <strong>Codex Alimentarius</strong> (Λατινικά: "Κώδικας Τροφίμων") είναι ένα διεθνώς χρησιμοποιούμενο σημείο αναφοράς που δημιουργήθηκε από κοινού στη δεκαετία του '60 από τον Οργανισμό Τροφίμων και Γεωργίας (FAO) και τον Παγκόσμιο Οργανισμό Υγείας (WHO).</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number">170+</div>
+                        <div class="stat-label">Χώρες Μέλη</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">1963</div>
+                        <div class="stat-label">Έτος Ίδρυσης</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Παγκόσμιου Πληθυσμού</div>
+                    </div>
+                </div>
+                
+                <h3>Βασικό Σύνθημα και Στόχοι</h3>
+                <div class="case-study">
+                    <h4>"Ασφαλή και καλά τρόφιμα παντού και για όλους"</h4>
+                    <p>Ο κύριος στόχος του Codex Alimentarius είναι να καθοδηγήσει και να προωθήσει την επεξεργασία και καθιέρωση των ορισμών και των απαιτήσεων για τα τρόφιμα, να βοηθήσει στην εναρμόνισή τους και να διευκολύνει το διεθνές εμπόριο.</p>
+                </div>
+                
+                <h3>Πεδίο Εφαρμογής</h3>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <h4>Πρότυπα για Τρόφιμα</h4>
+                        <p>Επεξεργασμένα, μεταποιημένα και ακατέργαστα τρόφιμα όλων των κατηγοριών</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Γενικές Αρχές</h4>
+                        <p>Υγιεινή τροφίμων, πρόσθετα, υπολείμματα φυτοφαρμάκων και κτηνιατρικών φαρμάκων</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Μέθοδοι και Ελέγχοι</h4>
+                        <p>Ανάλυσης, δειγματοληψίας, επιθεώρησης και πιστοποίησης εισαγωγών και εξαγωγών</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Επικοινωνία</h4>
+                        <p>Επισήμανση, παρουσίαση και διαφάνεια προς τους καταναλωτές</p>
+                    </div>
+                </div>
+                
+                <h3>Σημαντικοί Άξονες του Codex</h3>
+                <div class="examples">
+                    <ul>
+                        <li><strong>Ασφάλεια Καταναλωτών:</strong> Τα τρόφιμα πρέπει να είναι ασφαλή προς βρώση και καλής ποιότητας</li>
+                        <li><strong>Προστασία Φυτών και Ζώων:</strong> Τα τρόφιμα δεν πρέπει να φέρουν παθογόνους μικροοργανισμούς που θα μπορούσαν να βλάψουν τα ζώα ή τα φυτά στις χώρες εισαγωγής</li>
+                        <li><strong>Κατάργηση Εμποδίων:</strong> Άρση εμποδίων στο διεθνές εμπόριο τροφίμων και δημιουργία κοινής γλώσσας επικοινωνίας</li>
+                        <li><strong>Επιστημονική Βάση:</strong> Όλα τα πρότυπα βασίζονται στις πιο αξιόπιστες διαθέσιμες επιστημονικές πληροφορίες</li>
+                    </ul>
+                </div>
+                
+                <h3>Τύποι Προτύπων Codex</h3>
+                <div class="standard-types">
+                    <div class="standard-type">
+                        <h4>Γενικά Πρότυπα</h4>
+                        <p>Ισχύουν για όλα τα τρόφιμα και καλύπτουν γενικά θέματα όπως υγιεινή, επισήμανση, υπολείμματα φυτοφαρμάκων και πρόσθετα.</p>
+                    </div>
+                    <div class="standard-type">
+                        <h4>Ειδικά Πρότυπα</h4>
+                        <p>Εστιάζουν σε συγκεκριμένα τρόφιμα ή προϊόντα όπως φρούτα, λαχανικά, δημητριακά, λίπη, ψάρια, κρέας και γαλακτοκομικά.</p>
+                    </div>
+                    <div class="standard-type">
+                        <h4>Οδηγοί (Guidelines)</h4>
+                        <p>Παρέχουν πληροφορίες και συμβουλές βασισμένες σε αποδεικτικά στοιχεία και συνιστώμενες διαδικασίες.</p>
+                    </div>
+                    <div class="standard-type">
+                        <h4>Κώδικες Ορθής Πρακτικής</h4>
+                        <p>Σύνολα γραπτών κανόνων για τις προτεινόμενες πρακτικές του προσωπικού σε συγκεκριμένα επαγγέλματα.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <div></div>
+                <button class="btn" onclick="showPage(2)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 2: Διαδικασία Ανάπτυξης Προτύπων -->
+        <div class="page" id="page2">
+            <h2>Σελίδα 2: Διαδικασία Ανάπτυξης Προτύπων Codex</h2>
+            
+            <h3>Βήματα Δημιουργίας Προτύπου Codex</h3>
+            <p>Η διαδικασία ανάπτυξης νέων προτύπων Codex είναι αυστηρή, διαφανής και βασίζεται στην επιστημονική τεκμηρίωση και τη διεθνή συναίνεση.</p>
+            
+            <div class="flow-diagram">
+                <h4>Διαδικασία 8 Βημάτων Ανάπτυξης Προτύπου</h4>
+                
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">
+                        <strong>Πρόταση</strong><br>
+                        Εθνική κυβέρνηση ή υποεπιτροπή προτείνει ανάπτυξη προτύπου
+                    </div>
+                    <div class="flow-arrow">→</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">
+                        <strong>Απόφαση</strong><br>
+                        Επιτροπή του Κώδικα αποφασίζει για δημιουργία προτύπου
+                    </div>
+                    <div class="flow-arrow">→</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">
+                        <strong>Σύνταξη Προσχεδίου</strong><br>
+                        Γραμματεία συντάσσει προσχέδιο και το διακινεί για αξιολόγηση
+                    </div>
+                    <div class="flow-arrow">→</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">
+                        <strong>Εξέταση Σχολίων</strong><br>
+                        Υποεπιτροπή εξετάζει σχόλια και παρουσιάζει το κείμενο
+                    </div>
+                    <div class="flow-arrow">→</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-text">
+                        <strong>Υιοθέτηση</strong><br>
+                        Επιτροπή υιοθετεί το προσχέδιο και το στέλνει για τελική έγκριση
+                    </div>
+                    <div class="flow-arrow">→</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-text">
+                        <strong>Τελική Έγκριση</strong><br>
+                        Διαδικασία "βήμα προς βήμα" που οδηγεί στο τελικό πρότυπο
+                    </div>
+                    <div class="flow-arrow">→</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">7</div>
+                    <div class="step-text">
+                        <strong>Προσαρμογή</strong><br>
+                        Υποεπιτροπή τροποποιεί και προσαρμόζει λεπτομέρειες
+                    </div>
+                    <div class="flow-arrow">→</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-number">8</div>
+                    <div class="step-text">
+                        <strong>Προσθήκη στον Κώδικα</strong><br>
+                        Το πρότυπο προστίθεται στον Codex Alimentarius
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Επιτροπές Εμπειρογνωμόνων</h3>
+            <p>Ο Codex Alimentarius στηρίζεται σε τεσσερεις μόνιμες επιστημονικές επιτροπές που παρέχουν τεχνική και επιστημονική υποστήριξη:</p>
+            
+            <div class="committee-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Επιτροπή</th>
+                            <th>Συντομογραφία</th>
+                            <th>Αντικείμενο</th>
+                            <th>Σημασία</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Επιτροπή Προσθέτων Τροφίμων</strong></td>
+                            <td>JECFA</td>
+                            <td>Πρόσθετα τροφίμων, γαλακτωματοποιητές, γλυκαντικά</td>
+                            <td>Καθορισμός αποδεκτής ημερήσιας πρόσληψης (ADI)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Επιτροπή Υπολειμμάτων Φυτοφαρμάκων</strong></td>
+                            <td>JMPR</td>
+                            <td>Υπολείμματα φυτοφαρμάκων σε τρόφιμα και καλλιέργειες</td>
+                            <td>Καθορισμός μέγιστων ορίων υπολειμμάτων (MRLs)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Επιτροπή Ανάλυσης Μικροβιολογικής Επικινδυνότητας</strong></td>
+                            <td>JEMRA</td>
+                            <td>Μικροβιολογικοί κίνδυνοι σε τρόφιμα</td>
+                            <td>Ανάλυση μικροβιολογικών κινδύνων και κατευθυντήριες γραμμές</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Επιτροπή Διατροφής</strong></td>
+                            <td>JEMNU</td>
+                            <td>Θρεπτικά συστατικά, βιταμίνες, ιχνοστοιχεία</td>
+                            <td>Καθορισμός προτύπων για παγκόσμια διατροφή</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>Σημαντικά Γενικά Πρότυπα Codex</h3>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🧼</span>
+                        <h4>CAC/RCP 1-1969</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Γενικές Αρχές για την Υγιεινή των Τροφίμων</strong></p>
+                        <p>Ακρογωνιαίος λίθος για τη διάδοση των αρχών υγιεινής και ασφάλειας τροφίμων σε όλη την τροφική αλυσίδα.</p>
+                        <div class="examples">
+                            <h5>Στόχοι:</h5>
+                            <ul>
+                                <li>Προσδιορισμός βασικών αρχών υγιεινής</li>
+                                <li>Σύσταση προσέγγισης βασισμένης στο HACCP</li>
+                                <li>Υποδείξεις τρόπου εφαρμογής αρχών</li>
+                                <li>Καθοδήγηση για ειδικότερα πρότυπα</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🏷️</span>
+                        <h4>CODEX STAN 1-1985</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Γενικό Πρότυπο για την Επισήμανση Προσυσκευασμένων Τροφίμων</strong></p>
+                        <p>Ισχύει για την επισήμανση όλων των προσυσκευασμένων τροφίμων που προσφέρονται στον καταναλωτή.</p>
+                        <div class="examples">
+                            <h5>Απαιτήσεις:</h5>
+                            <ul>
+                                <li>Απαγόρευση ψευδούς ή παραπλανητικής επισήμανσης</li>
+                                <li>Σαφής και ορθή πληροφόρηση καταναλωτή</li>
+                                <li>Αποφυγή σύγχυσης με άλλα προϊόντα</li>
+                                <li>Συμμόρφωση με διαθρεπτική επισήμανση</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">⚗️</span>
+                        <h4>CODEX STAN 192-1995</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Γενικό Πρότυπο για τα Πρόσθετα Τροφίμων</strong></p>
+                        <p>Παρουσιάζει λίστα επιτρεπόμενων προσθέτων και μέγιστων επιπέδων χρήσης.</p>
+                        <div class="examples">
+                            <h5>Στόχοι:</h5>
+                            <ul>
+                                <li>Καθορισμός επιτρεπόμενων προσθέτων</li>
+                                <li>Προσδιορισμός μέγιστων επιπέδων χρήσης</li>
+                                <li>Εξασφάλιση μη υπέρβασης ADI</li>
+                                <li>Κατηγοριοποίηση τροφίμων για χρήση προσθέτων</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(1)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(3)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 3: Ειδικά Πρότυπα Ελληνικού Ενδιαφέροντος -->
+        <div class="page" id="page3">
+            <h2>Σελίδα 3: Ειδικά Πρότυπα Ελληνικού Ενδιαφέροντος</h2>
+            
+            <h3>Ελληνικά Προϊόντα με Προστασία Codex</h3>
+            <p>Η Ελλάδα διαθέτει πολλά προϊόντα που έχουν αναγνωριστεί από τον Codex Alimentarius, τα οποία αποτελούν σημαντικό μέρος του πολιτιστικού και οικονομικού της πλούτου.</p>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🍯</span>
+                        <h4>Μέλι (CODEX STAN 12-1981)</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Το πρώτο μέρος ισχύει για όλα τα είδη μελιού που υποβάλλονται σε επεξεργασία και προορίζονται για διάθεση στο λιανεμπόριο.</p>
+                        <div class="examples">
+                            <h5>Χαρακτηριστικά:</h5>
+                            <ul>
+                                <li>Φυσικό προϊόν από μέλισσες</li>
+                                <li>Χωρίς πρόσθετες ουσίες</li>
+                                <li>Συγκεκριμένες παραμέτρους ποιότητας</li>
+                                <li>Κατηγορίες βάσει προέλευσης και επεξεργασίας</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🫒</span>
+                        <h4>Ελαιόλαδο (CODEX STAN 33-1981)</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Προϊόντα ελαιολάδου και πυρηνελαίου που προορίζονται για ανθρώπινη κατανάλωση.</p>
+                        <div class="examples">
+                            <h5>Κατηγορίες:</h5>
+                            <ul>
+                                <li><strong>Εξαίρετο Παρθένο:</strong> Οξύτητα ≤ 0.8%</li>
+                                <li><strong>Παρθένο:</strong> Οξύτητα ≤ 2.0%</li>
+                                <li><strong>Τυπικό Παρθένο:</strong> Οξύτητα ≤ 3.3%</li>
+                                <li><strong>Εξευγενισμένο:</strong> Οξύτητα ≤ 0.3%</li>
+                                <li><strong>Ελαιόλαδο:</strong> Μείγμα εξευγενισμένου και παρθένου</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🍇</span>
+                        <h4>Επιτραπέζιες Ελιές (CODEX STAN 66-1981)</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Καρποί της καλλιεργούμενης ελιάς (Olea europaea L.) που έχουν υποστεί κατάλληλη επεξεργασία.</p>
+                        <div class="examples">
+                            <h5>Απαιτήσεις:</h5>
+                            <ul>
+                                <li>Ολοκληρωμένη επεξεργασία ή μεταποίηση</li>
+                                <li>Συσκευασία λιανεμπορίου</li>
+                                <li>Ανθρώπινη κατανάλωση</li>
+                                <li>Συσκευασία σε χύδην για ανασυσκευασία</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Πρόσθετα Ελληνικά Προϊόντα με Προστασία</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Σταφίδες (CODEX STAN 67-1981)</h4>
+                    <p>Σταφύλια ποικιλιών Vitis vinifera L. που έχουν υποστεί κατάλληλη επεξεργασία και προσφέρονται ως σταφίδα ή σουλτανίνα.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Τυριά σε Άλμη (CODEX STAN 208-1999)</h4>
+                    <p>Ημίσκληρα έως μαλακά ωριμασμένα τυριά που ωριμάζουν και διατηρούνται σε άλμη.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Πορτοκάλια (CODEX STAN 245-2004)</h4>
+                    <p>Εμπορικές ποικιλίες πορτοκαλιών από Citrus sinensis (L.) Osbeck που προορίζονται να διατεθούν νωπά.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Αποξηραμένο Θυμάρι (CODEX STAN 328-2017)</h4>
+                    <p>Προϊόν από φύλλα ή άνθη Thymus spp. που έχουν τον κατάλληλο βαθμό ανάπτυξης και έχουν υποστεί απλή επεξεργασία.</p>
+                </div>
+            </div>
+            
+            <h3>Ο Ρόλος του ΕΦΕΤ</h3>
+            <div class="case-study">
+                <h4>Εθνικό Σημείο Επαφής Codex Alimentarius για την Ελλάδα</h4>
+                <p>Ο ΕΦΕΤ (Εθνικός Φορέας Ελέγχου Τροφίμων) ορίστηκε ως Εθνικό Σημείο Επαφής του Codex Alimentarius με την ΚΥΑ 349 ΦΕΚ183/Β'/11-2-2005.</p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <h4>Αποστολή ΕΦΕΤ</h4>
+                        <ul>
+                            <li>Βέλτιστος συντονισμός ενεργειών και δράσεων</li>
+                            <li>Διαμόρφωση εθνικής θέσης εν όψει συνεδριάσεων</li>
+                            <li>Εξασφάλιση έγκαιρης διάχυσης πληροφοριών</li>
+                            <li>Συνεργασία με Αρχές, Καταναλωτές και Βιομηχανία</li>
+                        </ul>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Αρμοδιότητες ΕΦΕΤ</h4>
+                        <ul>
+                            <li>Σύνδεσμος μεταξύ Γραμματείας Codex και εταίρων</li>
+                            <li>Οργάνωση δικτύου ενημέρωσης και διάχυσης</li>
+                            <li>Προώθηση δημόσιας διαβούλευσης</li>
+                            <li>Συντονισμός εθνικής εκπροσώπησης</li>
+                            <li>Τήρηση ηλεκτρονικού και έντυπου αρχείου</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(2)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(4)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 4: Ιχνηλασιμότητα στη Βιομηχανία Τροφίμων -->
+        <div class="page" id="page4">
+            <h2>Σελίδα 4: Ιχνηλασιμότητα στη Βιομηχανία Τροφίμων</h2>
+            
+            <h3>Ορισμοί και Έννοιες Ιχνηλασιμότητας</h3>
+            <p>Η ιχνηλασιμότητα αποτελεί θεμελιώδες στοιχείο των σύγχρονων συστημάτων ασφάλειας τροφίμων και καλύπτει όλη την αλυσίδα παραγωγής.</p>
+            
+            <div class="traceability-matrix">
+                <div class="traceability-category">
+                    <h4>Βασικοί Ορισμοί</h4>
+                    <ul>
+                        <li><strong>Ιχνηλασιμότητα:</strong> Δυνατότητα ανίχνευσης και παρακολούθησης τροφίμων, ζωοτροφών και υλικών συσκευασίας σε όλα τα στάδια παραγωγής, μεταποίησης και διανομής</li>
+                        <li><strong>Codex Alimentarius:</strong> "Η ικανότητα παρακολούθησης της διακίνησης ενός τροφίμου κατά τις φάσεις της παραγωγής, επεξεργασίας και διανομής"</li>
+                        <li><strong>Εσωτερική Ιχνηλασιμότητα:</strong> Δυνατότητα ταυτοποίησης των παραλαμβανόμενων προϊόντων και διασύνδεσής τους με το τελικό προϊόν</li>
+                        <li><strong>LOT Number:</strong> Αριθμός που επισημαίνει και ταυτοποιεί μια παραγόμενη ποσότητα που παρήχθη με τις ίδιες συνθήκες</li>
+                    </ul>
+                </div>
+                <div class="traceability-category">
+                    <h4>Τύποι Ιχνηλασιμότητας</h4>
+                    <ul>
+                        <li><strong>Ένα Βήμα Πίσω:</strong> Δυνατότητα ταυτοποίησης του προμηθευτή από τον οποίο παραλήφθηκε ένα προϊόν</li>
+                        <li><strong>Ένα Βήμα Εμπρός:</strong> Δυνατότητα εντοπισμού του πελάτη/αγοραστή ενός παραχθέντος προϊόντος</li>
+                        <li><strong>Εσωτερική Ιχνηλασιμότητα:</strong> Σύνδεση εσωτερικών διεργασιών και μετασχηματισμών</li>
+                        <li><strong>Ιχνηλασιμότητα στην Εφοδιαστική Αλυσίδα:</strong> Δυνατότητα ανίχνευσης της συνολικής πορείας από το χωράφι στο ράφι</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Νομικό Πλαίσιο Ιχνηλασιμότητας</h3>
+            <div class="case-study">
+                <h4>Κανονισμός ΕΕ 178/2002</h4>
+                <p>Ο κανονισμός άρχισε να εφαρμόζεται στις αρχές του 2002, με την υποχρέωση ιχνηλασιμότητας να ισχύει από 1.1.2005 (άρθρο 18).</p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <h4>Βασικές Απαιτήσεις</h4>
+                        <ul>
+                            <li>Ιχνηλασιμότητα σε όλα τα στάδια παραγωγής, μεταποίησης και διανομής</li>
+                            <li>Αναγνώριση προμηθευτών και εγκαθίδρυση συστημάτων και διαδικασιών</li>
+                            <li>Καθιέρωση συστημάτων για αναγνώριση άλλων επιχειρήσεων στις οποίες προμηθεύονται τα προϊόντα</li>
+                            <li>Κατάλληλη επισήμανση ή σήμα αναγνώρισης για διευκόλυνση ιχνηλασιμότητας</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Στοιχεία Ιχνηλασιμότητας ανά Στάδιο</h3>
+            <div class="recall-stages">
+                <div class="recall-stage">
+                    <h4>Παραλαβή</h4>
+                    <ul>
+                        <li>Στοιχεία προμηθευτή</li>
+                        <li>Ημερομηνία παραλαβής</li>
+                        <li>Ταυτότητα παραλαμβανόμενων υλικών</li>
+                        <li>Ποσότητα παραλαμβανόμενων υλικών</li>
+                        <li>Στοιχεία οχήματος παράδοσης</li>
+                    </ul>
+                </div>
+                
+                <div class="recall-stage">
+                    <h4>Παραγωγή</h4>
+                    <ul>
+                        <li>Στοιχεία προμηθευτή</li>
+                        <li>Ημερομηνία παραγωγής</li>
+                        <li>Ταυτότητα υλικών που χρησιμοποιήθηκαν</li>
+                        <li>Ποσότητα υλικών που χρησιμοποιήθηκαν</li>
+                        <li>Στοιχεία γραμμής παραγωγής</li>
+                        <li>Αριθμός παρτίδας παραγωγής</li>
+                    </ul>
+                </div>
+                
+                <div class="recall-stage">
+                    <h4>Διανομή</h4>
+                    <ul>
+                        <li>Ημερομηνία φόρτωσης</li>
+                        <li>Ταυτότητα τελικών προϊόντων</li>
+                        <li>Ποσότητα τελικών προϊόντων</li>
+                        <li>Στοιχεία οχήματος μεταφοράς</li>
+                        <li>Στοιχεία πελάτη</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Στόχοι Συστημάτων Ιχνηλασιμότητας</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Ασφάλεια Τροφίμων</h4>
+                    <ul>
+                        <li>Εντοπισμός πηγής προβλήματος σε διατροφική κρίση</li>
+                        <li>Στοχευμένη ανάκληση ύποπτων παρτίδων</li>
+                        <li>Συλλογή δεδομένων για μακροπρόθεσμες επιπτώσεις</li>
+                        <li>Δίκαιη απόδοση ευθυνών</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Αξιοπιστία Πληροφοριών</h4>
+                    <ul>
+                        <li>Διαφάνεια στις εμπορικές συναλλαγές</li>
+                        <li>Άμεση πληροφόρηση πελατών και αρχών</li>
+                        <li>Επαλήθευση ορθότητας σήμανσης</li>
+                        <li>Σύγκριση τροφίμων με αρχεία παραγωγής</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Αποτελεσματική Επιχειρηματικότητα</h4>
+                    <ul>
+                        <li>Έλεγχος απόδοσης παραγωγικής διαδικασίας</li>
+                        <li>Αξιόπιστη κοστολόγηση προϊόντων</li>
+                        <li>Αποτελεσματική διαχείριση αποθεμάτων</li>
+                        <li>Βελτίωση απόδοσης και κερδοφορίας</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(3)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(5)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 5: Εφαρμογή και Ανάκληση -->
+        <div class="page" id="page5">
+            <h2>Σελίδα 5: Εφαρμογή Συστημάτων και Ανάκληση Τροφίμων</h2>
+            
+            <h3>Βασικές Αρχές Ανάπτυξης Συστημάτων Ιχνηλασιμότητας</h3>
+            <p>Για την ανάπτυξη ενός αξιόπιστου συστήματος ιχνηλασιμότητας, είναι απαραίτητο να τηρηθούν 9 θεμελιώδεις αρχές:</p>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Καθορισμός Παρτίδας και LOT</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Καθορισμός Στοιχείων Ταυτοποίησης</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Καθορισμός Τρόπου Διαχωρισμού</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Εξασφάλιση Ιχνηλασιμότητας Ένα Βήμα Πίσω</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Εξασφάλιση Εσωτερικής Ιχνηλασιμότητας</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-text">Εξασφάλιση Ιχνηλασιμότητας Ένα Βήμα Εμπρός</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-text">Καθορισμός Τρόπου Επισήμανσης Τελικού Προϊόντος</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-text">Εγκατάσταση Μέσων Καταγραφής Πληροφοριών</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">9</div>
+                    <div class="step-text">Καθιέρωση Διαδικασίας</div>
+                </div>
+            </div>
+            
+            <h3>Διαδικασία Εφαρμογής Συστήματος Ιχνηλασιμότητας</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Προετοιμασία και Σχεδιασμός</h4>
+                    <ul>
+                        <li>Δημιουργία ομάδας εργασίας με γνώση στόχων και παραγωγικής διαδικασίας</li>
+                        <li>Διορισμός υπεύθυνου παρακολούθησης (συνήθως Υπεύθυνου HACCP)</li>
+                        <li>Επιλογή και εκπαίδευση απαραίτητου προσωπικού</li>
+                        <li>Εξασφάλιση απαραίτητων πόρων (εξοπλισμός, υλικά, διαδικασίες)</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Υλοποίηση και Εκπαίδευση</h4>
+                    <ul>
+                        <li>Κατάρτιση σχεδίου εσωτερικής ιχνηλασιμότητας</li>
+                        <li>Σύνταξη αναλυτικής και σαφούς διαδικασίας ιχνηλασιμότητας</li>
+                        <li>Εναρμόνιση με υφιστάμενα συστήματα διαχείρισης (ISO9001, ISO22000, BRC)</li>
+                        <li>Εκπαίδευση εμπλεκόμενου προσωπικού σε επιμέρους ενέργειες και συνολικούς στόχους</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Ανάκληση Τροφίμων</h3>
+            <p>Η ανάκληση προϊόντων αποτελεί τη σημαντικότερη πρακτική εφαρμογή ενός συστήματος ιχνηλασιμότητας και απαιτεί προσεκτικό σχεδιασμό.</p>
+            
+            <div class="recall-stages">
+                <div class="recall-stage">
+                    <h4>Αιτίες Ανάκλησης</h4>
+                    <ul>
+                        <li>Αστοχία στην μικροβιολογική κατάσταση (παρουσία παθογόνων βακτηρίων)</li>
+                        <li>Αστοχία υλικού συσκευασίας</li>
+                        <li>Λάθος στην επισήμανση (λάθος ετικέτα)</li>
+                        <li>Παρουσία ξένων σωμάτων (ρινίσματα από εξοπλισμό)</li>
+                        <li>Παρουσία χημικών ουσιών (λιπαντικά ή καθαριστικά)</li>
+                        <li>Ενημέρωση για επιμολυντές από πρώτη ύλη</li>
+                    </ul>
+                </div>
+                
+                <div class="recall-stage">
+                    <h4>Απαραίτητες Πληροφορίες</h4>
+                    <ul>
+                        <li>Αρχεία παραγωγής</li>
+                        <li>Ποσότητα παραγόμενων προϊόντων</li>
+                        <li>Ταυτότητα παρτίδας (LOT number)</li>
+                        <li>Προορισμός προϊόντων (κέντρα διανομής, πελάτες)</li>
+                        <li>Στοιχεία επικοινωνίας πελατών</li>
+                        <li>Διαδικασίες απόσυρσης και καταστροφής</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Κόστος Συστημάτων Ιχνηλασιμότητας</h3>
+            <div class="traceability-matrix">
+                <div class="traceability-category">
+                    <h4>Αρχικό Κόστος</h4>
+                    <ul>
+                        <li>Σχεδιασμός και ανάπτυξη συστήματος</li>
+                        <li>Εργατοώρες ομάδας εργασίας</li>
+                        <li>Κόστος εκπαίδευσης</li>
+                        <li>Αμοιβή συμβούλου (αν χρειαστεί)</li>
+                        <li>Αγορά εξοπλισμού και λογισμικού</li>
+                        <li>Αναλωσίμα και υλικά</li>
+                    </ul>
+                    <p><strong>Συμβουλή:</strong> Η συνεργασία με ομοειδείς εταιρίες ή με προμηθευτές και πελάτες βοηθά στη μείωση του αρχικού κόστους.</p>
+                </div>
+                <div class="traceability-category">
+                    <h4>Κόστος Λειτουργίας</h4>
+                    <ul>
+                        <li>Εργατοώρες ελέγχων και καταγραφών</li>
+                        <li>Κόστος αναλωσίμων (ετικέτες, ταμπελάκια)</li>
+                        <li>Αδείες και ανανεώσεις λογισμικού</li>
+                        <li>Χώρος φύλαξης δεδομένων</li>
+                        <li>Παρακολούθηση και επιθεώρηση εφαρμογής</li>
+                        <li>Συντήρηση και αναβάθμιση συστήματος</li>
+                    </ul>
+                    <p><strong>Οφέλη:</strong> Το κόστος αντισταθμίζεται από τη μείωση των ανακλήσεων, τη βελτίωση της αποδοτικότητας και την ενίσχυση της εμπιστοσύνης των καταναλωτών.</p>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>Συμπεράσματα</h4>
+                <p>Ο Codex Alimentarius και τα συστήματα ιχνηλασιμότητας αποτελούν αδιαχώριστους πυλώνες της σύγχρονης ασφάλειας τροφίμων και της ποιότητας των αγροτικών προϊόντων.</p>
+                
+                <p>Ο Codex παρέχει το διεθνές πλαίσιο και τα επιστημονικά θεμέλια για την ανάπτυξη προτύπων που διασφαλίζουν την ασφάλεια των τροφίμων και τη δίκαιη πρακτική στο εμπόριο, ενώ τα συστήματα ιχνηλασιμότητας επιτρέπουν την πρακτική εφαρμογή αυτών των αρχών και την αποτελεσματική αντιμετώπιση κρισίμων καταστάσεων.</p>
+                
+                <p>Η επιτυχής εφαρμογή και συνδυασμός αυτών των δύο στοιχείων συμβάλλει αποφασιστικά στην προστασία της δημόσιας υγείας, στην ενίσχυση της εμπιστοσύνης των καταναλωτών και στην προώθηση της βιώσιμης ανάπτυξης του αγροδιατροφικού τομέα.</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(4)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(1)">Αρχική Σελίδα</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Εκτεταμένη Διαδραστική Ανασκόπηση - Κεφάλαιο 1: Στοιχεία Παραγωγής Αγροτικών Προϊόντων</p>
+        </footer>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
